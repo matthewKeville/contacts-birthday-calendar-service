@@ -1,0 +1,45 @@
+[general]
+status_path = "~/.vdirsyncer/status/"
+
+###############################################################################
+# Contacts
+###############################################################################
+
+[storage contacts_remote]
+type = "carddav"
+url = "${WEBDAV_CONTACTS_URL}"
+username = "${WEBDAV_USER}"
+password = "${WEBDAV_PASSWORD}"
+
+[storage contacts_local]
+type = "filesystem"
+path = "${LOCAL_CONTACTS_PATH}"
+fileext = ".vcf"
+
+[pair contacts]
+a = "contacts_local"
+b = "contacts_remote"
+collections = ["from b", "from a"]
+conflict_resolution = "b wins"
+
+
+###############################################################################
+# Calendar
+###############################################################################
+
+[storage birthdays_calendar_remote]
+type = "caldav"
+url = "${WEBDAV_CALENDAR_URL}"
+username = "${WEBDAV_USER}"
+password = "${WEBDAV_PASSWORD}"
+
+[storage birthdays_calendar_local]
+type = "filesystem"
+path = "${LOCAL_CALENDAR_PATH}"
+fileext = ".ics"
+
+[pair birthdays]
+a = "birthdays_calendar_local"
+b = "birthdays_calendar_remote"
+collections = ["from b", "from a"]
+conflict_resolution = "a wins"
